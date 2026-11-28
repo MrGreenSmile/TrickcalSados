@@ -1,0 +1,93 @@
+<html>
+<head>
+<style>
+    p{
+        margin:0;
+    }
+    .sado-skill{
+        margin:10px;
+    }
+    .sado-skill span{
+        color:red;
+    }
+</style>
+<script>
+    const params = new URLSearchParams(window.location.search)
+
+    document.title = params.get('sado')
+</script>
+</head>
+<body>
+<div id="sado_container"></div>
+
+
+
+
+
+
+<script src="./data.js"></script>
+<script charset="utf-8">
+    let this_sado = sado_list.filter(el => el.id === params.get('sado'))[0]
+    let sado_cont = document.getElementById("sado_container")
+
+    let sado_name_cont = document.createElement('div')
+    let sado_name = document.createElement('h1')
+    sado_name.innerText = this_sado['name']
+    sado_name_cont.appendChild(sado_name)
+    sado_cont.appendChild(sado_name_cont)
+
+
+    let sado_skill_fresh = document.createElement('div')
+    let sado_skill_fresh_title = document.createElement('h2')
+    sado_skill_fresh_title.innerText = "저학년 스킬"
+    sado_skill_fresh.className = "sado-skill"
+    let sado_skill_freshName = document.createElement('h3')
+    let sado_skill_freshCont = document.createElement('div')
+    sado_skill_freshName.innerText = this_sado["skills"]["fresh"]["name"]
+    sado_skill_freshCont.innerHTML = this_sado["skills"]["fresh"]["summary"].split('\n').map(el => el === "" ? null : "<p>"+el+"</p>").join("")
+    sado_skill_fresh.appendChild(sado_skill_fresh_title)
+    sado_skill_fresh.appendChild(sado_skill_freshName)
+    sado_skill_fresh.appendChild(sado_skill_freshCont)
+
+
+    let sado_skill_senior = document.createElement('div')
+    let sado_skill_senior_title = document.createElement('h2')
+    sado_skill_senior_title.innerText = "고학년 스킬"
+    sado_skill_senior.className = "sado-skill"
+    let sado_skill_seniorName = document.createElement('h3')
+    let sado_skill_seniorCont = document.createElement('div')
+    sado_skill_seniorName.innerText = this_sado["skills"]["senior"]["name"]
+    sado_skill_seniorCont.innerHTML = this_sado["skills"]["senior"]["summary"].split('\n').map(el => el === "" ? null : "<p>"+el+"</p>").join("")
+    sado_skill_senior.appendChild(sado_skill_senior_title)
+    sado_skill_senior.appendChild(sado_skill_seniorName)
+    sado_skill_senior.appendChild(sado_skill_seniorCont)
+
+    
+    let sado_skill_normal = document.createElement('div')
+    let sado_skill_normal_title = document.createElement('h2')
+    sado_skill_normal_title.innerText = "일반 공격"
+    sado_skill_normal.className = "sado-skill"
+    let sado_skill_normalName = document.createElement('h3')
+    let sado_skill_normalCont = document.createElement('div')
+    sado_skill_normalName.innerText = this_sado["skills"]["normal"]["ordinary"]["name"]
+    sado_skill_normalCont.innerHTML = this_sado["skills"]["normal"]["ordinary"]["summary"].split('\n').map(el => el === "" ? null : "<p>"+el+"</p>").join("")
+    sado_skill_normal.appendChild(sado_skill_normal_title)
+    sado_skill_normal.appendChild(sado_skill_normalName)
+    sado_skill_normal.appendChild(sado_skill_normalCont)
+    if(this_sado["skills"]["normal"]["enhanced"]["name"]){
+    let sado_skill_enhancedName = document.createElement('h3')
+    let sado_skill_enhancedCont = document.createElement('div')
+    sado_skill_enhancedName.innerText = this_sado["skills"]["normal"]["enhanced"]["name"]
+    sado_skill_enhancedCont.innerHTML = this_sado["skills"]["normal"]["enhanced"]["summary"].split('\n').map(el => el === "" ? null : "<p>"+el+"</p>").join("")
+    sado_skill_normal.appendChild(sado_skill_enhancedName)
+    sado_skill_normal.appendChild(sado_skill_enhancedCont)
+    }
+    
+
+
+    sado_cont.appendChild(sado_skill_fresh)
+    sado_cont.appendChild(sado_skill_senior)
+    sado_cont.appendChild(sado_skill_normal)
+</script>
+</body>
+</html>

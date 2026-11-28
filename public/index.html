@@ -1,0 +1,37 @@
+<html>
+<head>
+<style>
+    p{
+        margin:0;
+    }
+    .sado-skill{
+        margin:10px;
+    }
+    .sado-skill span{
+        color:red;
+    }
+</style>
+</head>
+<body>
+<div id="sadoList_container"></div>
+
+
+
+
+
+<script src="./data.js" charset="utf-8"></script>
+<script charset="utf-8">
+    let sadoList_cont = document.getElementById('sadoList_container')
+
+    for(i=0; i<sado_list.length; i++){
+        let sadoList = document.createElement('div')
+        let sadoLink = document.createElement('a')
+        sadoLink.href = "./sado.html?sado=" + sado_list[i]["id"]
+        sadoLink.innerText = sado_list[i]["name"]
+
+        sadoList.appendChild(sadoLink)
+        sadoList_cont.appendChild(sadoList)
+    }
+</script>
+</body>
+</html>

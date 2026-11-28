@@ -1,19 +1,7 @@
-# BAStudents
-https://bastudentsrecords.netlify.app/  
+# TrickcalSados
+https://trickcalsados.netlify.app/
 
-### Tree
-under public  
+### reference
+https://lootandwaifus.com/trickcal-chibi-go/
 
-assets  
-├equipments  
-├matterials  
-├students  
-└system  
-font  
-└경기천년제목_Medium.ttf  
-index.html  
-data.js  
-information.js  
-students.js  
-style.css  
-test.html  
+https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/

@@ -1,0 +1,53 @@
+
+@font-face {
+    font-family:"one-mobile";
+    src: url(./assets/font/ONE\ Mobile\ POP.otf);
+}
+body{
+    font-family:"one-mobile";
+}
+p{
+    margin:0;
+}
+a{
+    text-decoration-line:none;
+}
+#menubar{
+    display:flex;
+    padding:10px;
+    margin:-10px;
+    margin-bottom:20px;
+
+    width:100%;
+    background-color:#ced4da;
+}
+#menubar a{
+    color:#3F4F1F;
+}
+#menubar a:hover{
+    color:#B9DD63;
+}
+#menubar div{
+    padding:0 10px 0 10px;
+}
+
+.sado-list{
+    margin:10px;
+}
+.sado-list a{
+    color:#3F4F1F;
+}
+.sado-list a:hover{
+    color:#B9DD63;
+}
+
+
+.sado-skill{
+    margin:10px;
+}
+.sado-skill span{
+    color:red;
+}
+.sado-skill-config li::marker{
+    font-size:10px;
+}

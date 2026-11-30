@@ -1,23 +1,17 @@
 <html>
 <head>
-<style>
-    p{
-        margin:0;
-    }
-    .sado-skill{
-        margin:10px;
-    }
-    .sado-skill span{
-        color:red;
-    }
-</style>
+    <link rel="stylesheet" href="./style.css">
 <script>
     const params = new URLSearchParams(window.location.search)
 
-    document.title = params.get('sado')
+    document.title = params.get('sado') ? "Sado : " + params.get('sado') : "Sado : 404"
 </script>
 </head>
 <body>
+    
+<div id="menubar">
+    <a href="./index.html"><div>홈</div></a>
+</div>
 <div id="sado_container"></div>
 
 
@@ -27,6 +21,7 @@
 
 <script src="./data.js"></script>
 <script charset="utf-8">
+if(params.get('sado')){
     let this_sado = sado_list.filter(el => el.id === params.get('sado'))[0]
     let sado_cont = document.getElementById("sado_container")
 
@@ -45,9 +40,13 @@
     let sado_skill_freshCont = document.createElement('div')
     sado_skill_freshName.innerText = this_sado["skills"]["fresh"]["name"]
     sado_skill_freshCont.innerHTML = this_sado["skills"]["fresh"]["summary"].split('\n').map(el => el === "" ? null : "<p>"+el+"</p>").join("")
+    let sado_skill_fresh_config = document.createElement('div')
+    sado_skill_fresh_config.className = 'sado-skill-config'
+    sado_skill_fresh_config.innerHTML = this_sado["skills"]["fresh"]["config"]['desc'].split('\n').map(el => el.trim()).map(el => el === "" ? null : "<li>"+el+"</li>").join("")
     sado_skill_fresh.appendChild(sado_skill_fresh_title)
     sado_skill_fresh.appendChild(sado_skill_freshName)
     sado_skill_fresh.appendChild(sado_skill_freshCont)
+    sado_skill_fresh.appendChild(sado_skill_fresh_config)
 
 
     let sado_skill_senior = document.createElement('div')
@@ -58,9 +57,13 @@
     let sado_skill_seniorCont = document.createElement('div')
     sado_skill_seniorName.innerText = this_sado["skills"]["senior"]["name"]
     sado_skill_seniorCont.innerHTML = this_sado["skills"]["senior"]["summary"].split('\n').map(el => el === "" ? null : "<p>"+el+"</p>").join("")
+    let sado_skill_senior_config = document.createElement('div')
+    sado_skill_senior_config.className = 'sado-skill-config'
+    sado_skill_senior_config.innerHTML = this_sado["skills"]["senior"]["config"]['desc'].split('\n').map(el => el.trim()).map(el => el === "" ? null : "<li>"+el+"</li>").join("")
     sado_skill_senior.appendChild(sado_skill_senior_title)
     sado_skill_senior.appendChild(sado_skill_seniorName)
     sado_skill_senior.appendChild(sado_skill_seniorCont)
+    sado_skill_senior.appendChild(sado_skill_senior_config)
 
     
     let sado_skill_normal = document.createElement('div')
@@ -71,16 +74,24 @@
     let sado_skill_normalCont = document.createElement('div')
     sado_skill_normalName.innerText = this_sado["skills"]["normal"]["ordinary"]["name"]
     sado_skill_normalCont.innerHTML = this_sado["skills"]["normal"]["ordinary"]["summary"].split('\n').map(el => el === "" ? null : "<p>"+el+"</p>").join("")
+    let sado_skill_normal_config = document.createElement('div')
+    sado_skill_normal_config.className = 'sado-skill-config'
+    sado_skill_normal_config.innerHTML = this_sado["skills"]["normal"]["ordinary"]["config"]['desc'].split('\n').map(el => el.trim()).map(el => el === "" ? null : "<li>"+el+"</li>").join("")
     sado_skill_normal.appendChild(sado_skill_normal_title)
     sado_skill_normal.appendChild(sado_skill_normalName)
     sado_skill_normal.appendChild(sado_skill_normalCont)
+    sado_skill_normal.appendChild(sado_skill_normal_config)
     if(this_sado["skills"]["normal"]["enhanced"]["name"]){
     let sado_skill_enhancedName = document.createElement('h3')
     let sado_skill_enhancedCont = document.createElement('div')
     sado_skill_enhancedName.innerText = this_sado["skills"]["normal"]["enhanced"]["name"]
     sado_skill_enhancedCont.innerHTML = this_sado["skills"]["normal"]["enhanced"]["summary"].split('\n').map(el => el === "" ? null : "<p>"+el+"</p>").join("")
+    let sado_skill_normal_config = document.createElement('div')
+    sado_skill_normal_config.className = 'sado-skill-config'
+    sado_skill_normal_config.innerHTML = this_sado["skills"]["normal"]["ordinary"]["config"]['desc'].split('\n').map(el => el.trim()).map(el => el === "" ? null : "<li>"+el+"</li>").join("")
     sado_skill_normal.appendChild(sado_skill_enhancedName)
     sado_skill_normal.appendChild(sado_skill_enhancedCont)
+    sado_skill_normal.appendChild(sado_skill_normal_config)
     }
     
 
@@ -88,6 +99,24 @@
     sado_cont.appendChild(sado_skill_fresh)
     sado_cont.appendChild(sado_skill_senior)
     sado_cont.appendChild(sado_skill_normal)
+}else{
+    let sado_cont = document.getElementById("sado_container")
+
+    let sado_name_cont = document.createElement('div')
+    let sado_name = document.createElement('h1')
+    sado_name.innerText = "Sado : Not Found"
+    sado_name_cont.appendChild(sado_name)
+
+	let sado_notfound = document.createElement('div')
+	sado_notfound.innerText = "Sado is blank or incorrect. Please go back "
+	let sado_gohome = document.createElement('a')
+	sado_gohome.innerText = "home."
+	sado_gohome.href = "./index.html"
+	sado_notfound.appendChild(sado_gohome)
+
+    sado_cont.appendChild(sado_name_cont)
+	sado_cont.appendChild(sado_notfound)
+}
 </script>
 </body>
 </html>

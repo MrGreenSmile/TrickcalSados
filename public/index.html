@@ -1,18 +1,11 @@
 <html>
 <head>
-<style>
-    p{
-        margin:0;
-    }
-    .sado-skill{
-        margin:10px;
-    }
-    .sado-skill span{
-        color:red;
-    }
-</style>
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+<div id="menubar">
+    <a href="./index.html"><div>홈</div></a>
+</div>
 <div id="sadoList_container"></div>
 
 
@@ -25,6 +18,7 @@
 
     for(i=0; i<sado_list.length; i++){
         let sadoList = document.createElement('div')
+        sadoList.className = "sado-list"
         let sadoLink = document.createElement('a')
         sadoLink.href = "./sado.html?sado=" + sado_list[i]["id"]
         sadoLink.innerText = sado_list[i]["name"]

@@ -8,6 +8,7 @@ body{
 }
 p{
     margin:0;
+    margin-bottom:10px;
 }
 a{
     text-decoration-line:none;

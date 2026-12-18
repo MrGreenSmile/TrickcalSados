@@ -43,7 +43,7 @@ if(params.get('sado')){
     sado_skill_freshCont.innerHTML = this_sado["skills"]["fresh"]["summary"].split('\n').map(el => el === "" ? null : "<p>"+el+"</p>").join("")
     let sado_skill_fresh_config = document.createElement('div')
     sado_skill_fresh_config.className = 'sado-skill-config'
-    sado_skill_fresh_config.innerHTML = this_sado["skills"]["fresh"]["config"].getDesc().split('\n').map(el => el.trim()).map(el => el === "" ? null : "<li>"+el+"</li>").join("")
+    sado_skill_fresh_config.innerHTML = this_sado["skills"]["fresh"]["config"].getDesc(1).split('\n').map(el => el.trim()).map(el => el === "" ? null : "<li>"+el+"</li>").join("")
     sado_skill_fresh.appendChild(sado_skill_fresh_title)
     sado_skill_fresh.appendChild(sado_skill_freshName)
     sado_skill_fresh.appendChild(sado_skill_freshCont)
@@ -60,7 +60,7 @@ if(params.get('sado')){
     sado_skill_seniorCont.innerHTML = this_sado["skills"]["senior"]["summary"].split('\n').map(el => el === "" ? null : "<p>"+el+"</p>").join("")
     let sado_skill_senior_config = document.createElement('div')
     sado_skill_senior_config.className = 'sado-skill-config'
-    sado_skill_senior_config.innerHTML = this_sado["skills"]["senior"]["config"].getDesc().split('\n').map(el => el.trim()).map(el => el === "" ? null : "<li>"+el+"</li>").join("")
+    sado_skill_senior_config.innerHTML = this_sado["skills"]["senior"]["config"].getDesc(1).split('\n').map(el => el.trim()).map(el => el === "" ? null : "<li>"+el+"</li>").join("")
     sado_skill_senior.appendChild(sado_skill_senior_title)
     sado_skill_senior.appendChild(sado_skill_seniorName)
     sado_skill_senior.appendChild(sado_skill_seniorCont)

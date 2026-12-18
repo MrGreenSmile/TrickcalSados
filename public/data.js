@@ -9,15 +9,15 @@ let sado_list = [
             `,
         "config": {
             "stats": {
-            "damagePerHit": 400,
+            "damagePerHit": [400, 440, 480, 520, 560, 600, 640, 680, 720, 760, 800, 840, 880],
             "spCostPerShot": 20,
             "spRecoveryOnKill": 10,
             "damageReduction": 60,
             "hpHealMaxHpRatio": 20
-            }, "getDesc"() {
+            }, "getDesc"(n) {
                 const s = this.stats;
                 return `
-                    타수당 마법 피해: ${s.damagePerHit}%
+                    타수당 마법 피해: ${s.damagePerHit[n]}%
                     왕마력탄 SP 소모량: ${s.spCostPerShot}
                     SP 회복량: ${s.spRecoveryOnKill}
                     받는 피해량 감소: ${s.damageReduction}%
@@ -38,19 +38,19 @@ let sado_list = [
             `,
         "config": {
             "stats": {
-            "skillDmgInc": 37.5,
+            "skillDmgInc": [37.5, 40, 42.5, 45, 47.5, 50, 52.5, 55, 57.5, 60, 62.5, 65, 67.5],
             "skillDmgIncDur": 25,
-            "magDmg": 1750,
-            "magDmgPvp": 1155,
-            "magDmgLast": 645,
-            "magDmgLastPvp": 426,
-            }, "getDesc"() {
+            "magDmg": [1750, 1925, 2100, 2275, 2450, 2625, 2800, 2975, 3150, 3325, 3500, 3675, 3850],
+            "magDmgPvp": [1155, 1274, 1386, 1505, 1617, 1736, 1848, 1967, 2079, 2198, 2310, 2429, 2541],
+            "magDmgLast": [645, 690, 735, 780, 825, 870, 915, 960, 1005, 1050, 1095, 1140, 1185],
+            "magDmgLastPvp": [426, 455, 485, 515, 545, 574, 604, 634, 663, 693, 723, 752, 782],
+            }, "getDesc"(n) {
                 const s = this.stats;
                 return `
-                    스킬 피해량 증가: ${s.skillDmgInc}%
+                    스킬 피해량 증가: ${s.skillDmgInc[n]}%
                     스킬 피해량 증가 지속시간: ${s.skillDmgIncDur}초
-                    마법 피해: ${s.magDmg}% (PvP: ${s.magDmgPvp}%)
-                    마지막 타격 마법 피해: ${s.magDmgLast}% (PvP: ${s.magDmgLastPvp}%)
+                    마법 피해: ${s.magDmg[n]}% (PvP: ${s.magDmgPvp[n]}%)
+                    마지막 타격 마법 피해: ${s.magDmgLast[n]}% (PvP: ${s.magDmgLastPvp[n]}%)
                     `;
             }
         },
@@ -131,17 +131,17 @@ let sado_list = [
                 `,
             "config": {
                 "stats": {
-                "magDmg": 460,
-                "wolfDur": 10,
-                "wolfDmg": 380,
-                "wolfMagDot": 128,
-                "wolfDmgDec": 20
-                }, "getDesc"() {
+                "magDmg": [460, 568],
+                "wolfDur": [10],
+                "wolfDmg": [380, 452],
+                "wolfMagDot": [128],
+                "wolfDmgDec": [20]
+                }, "getDesc"(n) {
                     const s = this.stats;
                     return `
-                        마법 피해 : ${s.magDmg}%
+                        마법 피해 : ${s.magDmg[n]}%
                         늑대 표식 지속 시간 : ${s.wolfDur}
-                        늑대 표식 마법 피해 : ${s.wolfDmg}%
+                        늑대 표식 마법 피해 : ${s.wolfDmg[n]}%
                         늑대 표식 마법 지속 피해 : ${s.wolfMagDot}%
                         늑대 표식 피해량 감소 : ${s.wolfDmgDec}%
                         `;
